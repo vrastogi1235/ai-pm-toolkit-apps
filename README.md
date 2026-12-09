@@ -1,0 +1,31 @@
+# AI PM toolkit apps
+
+Small, runnable tools for product managers who ship AI features. Each one is a single Python file with no dependencies and no API key, so you can read it in a minute and run it in ten seconds.
+
+They cover the work that comes around an LLM feature: deciding what to build, sizing the test, writing the spec, reading customer feedback and checking the feature against a golden set. None of them calls a model. That is deliberate: every number they print can be audited by hand.
+
+| App | What it does | Run |
+|---|---|---|
+| [rice_scorer](apps/rice_scorer.py) | Ranks backlog items by reach, impact, confidence and effort | `python apps/rice_scorer.py examples/rice.json` |
+| [sample_size](apps/sample_size.py) | Users needed per arm for an A/B test on a rate | `python apps/sample_size.py 0.04 0.01` |
+| [metrics_tree](apps/metrics_tree.py) | Prints a metric tree and flags leaves with no owner or lever | `python apps/metrics_tree.py examples/metrics_tree.json` |
+| [prd_lint](apps/prd_lint.py) | Reports missing or empty sections in a PRD | `python apps/prd_lint.py examples/prd.md` |
+| [feedback_miner](apps/feedback_miner.py) | Counts themes in customer feedback with keyword rules | `python apps/feedback_miner.py examples/feedback.txt` |
+| [eval_harness](apps/eval_harness.py) | Pass rate on a golden set with a 95% Wilson interval | `python apps/eval_harness.py examples/golden.json` |
+
+Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
+
+## Limits
+
+- `feedback_miner` matches keywords, so it misses sarcasm and phrasing it has no rule for. It prints how many comments matched no theme so you can see the gap.
+- `sample_size` assumes a two-sided test on two proportions with equal arms. It does not handle sequential testing or multiple metrics.
+- `eval_harness` scores exact matches only. A 4-case golden set gives a very wide interval, and the tool shows that on purpose.
+- The examples are made up. Do not read them as real company data.
+
+## Contributing
+
+New apps are welcome if they are one file, run offline, come with a test, and print something a PM can act on. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+MIT.

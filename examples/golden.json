@@ -1,0 +1,6 @@
+[
+  {"expected": "refund", "got": "Refund"},
+  {"expected": "dispute", "got": "dispute"},
+  {"expected": "fraud", "got": "refund"},
+  {"expected": "kyc", "got": "kyc"}
+]

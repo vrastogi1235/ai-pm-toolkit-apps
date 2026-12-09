@@ -1,0 +1,6 @@
+{"name": "Payment success rate", "children": [
+  {"name": "Issuer declines", "children": [
+    {"name": "Soft declines retried", "owner": "payments eng", "lever": "retry timing"},
+    {"name": "Hard declines", "owner": "risk", "lever": "none yet"}]},
+  {"name": "Checkout drop-off", "owner": "growth", "lever": ""}
+]}
