@@ -13,6 +13,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [feedback_miner](apps/feedback_miner.py) | Counts themes in customer feedback with keyword rules | `python apps/feedback_miner.py examples/feedback.txt` |
 | [eval_harness](apps/eval_harness.py) | Pass rate on a golden set with a 95% Wilson interval | `python apps/eval_harness.py examples/golden.json` |
 | [cost_per_task](apps/cost_per_task.py) | Cost of an LLM task and per month from token counts and prices | `python apps/cost_per_task.py 2000 500 3 15 10000 0.1` |
+| [ab_result](apps/ab_result.py) | Lift, 95% interval and p-value for an A/B test on a rate | `python apps/ab_result.py 400 10000 500 10000` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -22,6 +23,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `sample_size` assumes a two-sided test on two proportions with equal arms. It does not handle sequential testing or multiple metrics.
 - `eval_harness` scores exact matches only. A 4-case golden set gives a very wide interval, and the tool shows that on purpose.
 - `cost_per_task` takes prices as inputs and ignores caching discounts, batching and any fixed infrastructure cost. Args: input tokens, output tokens, input and output price per million tokens, tasks per month, retry rate.
+- `ab_result` is a fixed-horizon z-test on two proportions. Peeking at the result early and testing many metrics both invalidate the p-value. Args: conversions and users for A, then for B.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
