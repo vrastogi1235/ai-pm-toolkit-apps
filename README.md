@@ -12,6 +12,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [prd_lint](apps/prd_lint.py) | Reports missing or empty sections in a PRD | `python apps/prd_lint.py examples/prd.md` |
 | [feedback_miner](apps/feedback_miner.py) | Counts themes in customer feedback with keyword rules | `python apps/feedback_miner.py examples/feedback.txt` |
 | [eval_harness](apps/eval_harness.py) | Pass rate on a golden set with a 95% Wilson interval | `python apps/eval_harness.py examples/golden.json` |
+| [cost_per_task](apps/cost_per_task.py) | Cost of an LLM task and per month from token counts and prices | `python apps/cost_per_task.py 2000 500 3 15 10000 0.1` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -20,6 +21,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `feedback_miner` matches keywords, so it misses sarcasm and phrasing it has no rule for. It prints how many comments matched no theme so you can see the gap.
 - `sample_size` assumes a two-sided test on two proportions with equal arms. It does not handle sequential testing or multiple metrics.
 - `eval_harness` scores exact matches only. A 4-case golden set gives a very wide interval, and the tool shows that on purpose.
+- `cost_per_task` takes prices as inputs and ignores caching discounts, batching and any fixed infrastructure cost. Args: input tokens, output tokens, input and output price per million tokens, tasks per month, retry rate.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
