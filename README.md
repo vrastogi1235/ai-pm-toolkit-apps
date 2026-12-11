@@ -14,6 +14,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [eval_harness](apps/eval_harness.py) | Pass rate on a golden set with a 95% Wilson interval | `python apps/eval_harness.py examples/golden.json` |
 | [cost_per_task](apps/cost_per_task.py) | Cost of an LLM task and per month from token counts and prices | `python apps/cost_per_task.py 2000 500 3 15 10000 0.1` |
 | [ab_result](apps/ab_result.py) | Lift, 95% interval and p-value for an A/B test on a rate | `python apps/ab_result.py 400 10000 500 10000` |
+| [classifier_metrics](apps/classifier_metrics.py) | Precision, recall and F1 with a threshold sweep | `python apps/classifier_metrics.py examples/scored.json` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -24,6 +25,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `eval_harness` scores exact matches only. A 4-case golden set gives a very wide interval, and the tool shows that on purpose.
 - `cost_per_task` takes prices as inputs and ignores caching discounts, batching and any fixed infrastructure cost. Args: input tokens, output tokens, input and output price per million tokens, tasks per month, retry rate.
 - `ab_result` is a fixed-horizon z-test on two proportions. Peeking at the result early and testing many metrics both invalidate the p-value. Args: conversions and users for A, then for B.
+- `classifier_metrics` treats every error as equally costly. For fraud or escalation, weigh a miss against a false alarm before picking a threshold.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
