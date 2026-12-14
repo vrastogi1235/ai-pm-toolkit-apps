@@ -17,6 +17,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [classifier_metrics](apps/classifier_metrics.py) | Precision, recall and F1 with a threshold sweep | `python apps/classifier_metrics.py examples/scored.json` |
 | [prompt_compare](apps/prompt_compare.py) | Exact McNemar test: did the new prompt really beat the old one? | `python apps/prompt_compare.py examples/paired.json` |
 | [latency_budget](apps/latency_budget.py) | Check a multi-step AI flow against a latency budget | `python apps/latency_budget.py examples/latency.json 3000` |
+| [roi_calc](apps/roi_calc.py) | Payback months for an AI feature | `python apps/roi_calc.py 60000 15000 5000` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -30,6 +31,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `classifier_metrics` treats every error as equally costly. For fraud or escalation, weigh a miss against a false alarm before picking a threshold.
 - `prompt_compare` needs the same cases run through both prompts. It ignores how bad each failure is, and a small golden set rarely reaches significance.
 - `latency_budget` sums p95 values, which overstates the true p95 of the whole flow, so a pass is trustworthy and a fail may be pessimistic. It assumes steps run in sequence.
+- `roi_calc` is only as good as its benefit estimate. It ignores discounting and ramp-up. Args: build cost, monthly benefit, monthly run cost.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
