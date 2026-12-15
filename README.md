@@ -18,6 +18,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [prompt_compare](apps/prompt_compare.py) | Exact McNemar test: did the new prompt really beat the old one? | `python apps/prompt_compare.py examples/paired.json` |
 | [latency_budget](apps/latency_budget.py) | Check a multi-step AI flow against a latency budget | `python apps/latency_budget.py examples/latency.json 3000` |
 | [roi_calc](apps/roi_calc.py) | Payback months for an AI feature | `python apps/roi_calc.py 60000 15000 5000` |
+| [risk_register](apps/risk_register.py) | Rank risks by likelihood times impact | `python apps/risk_register.py examples/risks.json` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -32,6 +33,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `prompt_compare` needs the same cases run through both prompts. It ignores how bad each failure is, and a small golden set rarely reaches significance.
 - `latency_budget` sums p95 values, which overstates the true p95 of the whole flow, so a pass is trustworthy and a fail may be pessimistic. It assumes steps run in sequence.
 - `roi_calc` is only as good as its benefit estimate. It ignores discounting and ramp-up. Args: build cost, monthly benefit, monthly run cost.
+- `risk_register` multiplies two 1-to-5 guesses, so the order is a conversation starter and not a measurement.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
