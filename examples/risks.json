@@ -1,0 +1,5 @@
+[
+  {"risk": "Model gives wrong refund advice", "likelihood": 3, "impact": 5},
+  {"risk": "Vendor price rise", "likelihood": 4, "impact": 2},
+  {"risk": "Prompt leaks customer data", "likelihood": 2, "impact": 5}
+]
