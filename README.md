@@ -20,6 +20,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [roi_calc](apps/roi_calc.py) | Payback months for an AI feature | `python apps/roi_calc.py 60000 15000 5000` |
 | [risk_register](apps/risk_register.py) | Rank risks by likelihood times impact | `python apps/risk_register.py examples/risks.json` |
 | [nps](apps/nps.py) | Net Promoter Score from raw 0 to 10 answers | `python apps/nps.py 10 9 8 7 3` |
+| [okr_lint](apps/okr_lint.py) | Lint an OKR: qualitative objective, key results with from-to numbers | `python apps/okr_lint.py examples/okr.json` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -36,6 +37,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `roi_calc` is only as good as its benefit estimate. It ignores discounting and ramp-up. Args: build cost, monthly benefit, monthly run cost.
 - `risk_register` multiplies two 1-to-5 guesses, so the order is a conversation starter and not a measurement.
 - `nps` hides how many people answered. Report the response count with the score.
+- `okr_lint` checks form only. A well-formed key result can still measure the wrong thing.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
