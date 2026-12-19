@@ -21,6 +21,7 @@ They cover the work that comes around an LLM feature: deciding what to build, si
 | [risk_register](apps/risk_register.py) | Rank risks by likelihood times impact | `python apps/risk_register.py examples/risks.json` |
 | [nps](apps/nps.py) | Net Promoter Score from raw 0 to 10 answers | `python apps/nps.py 10 9 8 7 3` |
 | [okr_lint](apps/okr_lint.py) | Lint an OKR: qualitative objective, key results with from-to numbers | `python apps/okr_lint.py examples/okr.json` |
+| [user_story_lint](apps/user_story_lint.py) | Lint user stories for the who, what, why form and vague words | `python apps/user_story_lint.py examples/stories.txt` |
 
 Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 
@@ -38,6 +39,7 @@ Needs Python 3.9 or newer. Tests: `python -m unittest discover -s tests`.
 - `risk_register` multiplies two 1-to-5 guesses, so the order is a conversation starter and not a measurement.
 - `nps` hides how many people answered. Report the response count with the score.
 - `okr_lint` checks form only. A well-formed key result can still measure the wrong thing.
+- `user_story_lint` checks wording only. A well-formed story can still describe the wrong need.
 - The examples are made up. Do not read them as real company data.
 
 ## Contributing
